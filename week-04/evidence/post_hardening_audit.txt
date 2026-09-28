@@ -1,0 +1,9 @@
+# Post-Remediation Verification Scan
+# Target: 192.168.56.101
+PORT     STATE  SERVICE
+21/tcp   closed ftp
+22/tcp   open   ssh
+139/tcp  open   netbios-ssn (Hardened SMB2+)
+445/tcp  open   microsoft-ds (Hardened SMB2+)
+6200/tcp closed unknown
+6667/tcp closed irc

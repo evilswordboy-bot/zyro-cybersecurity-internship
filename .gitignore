@@ -1,0 +1,14 @@
+# System & OS
+.DS_Store
+Thumbs.db
+
+# Virtual Environments
+venv/
+.venv/
+env/
+
+# Temporary scans and logs
+*.log
+*.tmp
+*.pcapng
+!evidence/*.txt

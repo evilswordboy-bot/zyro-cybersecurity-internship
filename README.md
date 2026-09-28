@@ -1,0 +1,108 @@
+# 🛡️ Cybersecurity Engineering & Threat Analysis Portfolio
+
+> **Production-Grade Vulnerability Assessment, Network Defense & Hardening Platform**  
+> **Author / Security Engineer:** Sakthibalan S (`evilswordboy-bot`)
+
+[![Environment: Kali Linux](https://img.shields.io/badge/Environment-Kali%20Linux-557C94.svg?style=for-the-badge&logo=kalilinux)](https://www.kali.org/)
+[![Lab Target: Metasploitable2](https://img.shields.io/badge/Lab%20Target-Metasploitable2-E95420.svg?style=for-the-badge)]()
+[![Standard: NIST SP 800-115](https://img.shields.io/badge/Standard-NIST%20SP%20800--115-003B57.svg?style=for-the-badge)](https://csrc.nist.gov/publications/detail/sp/800-115/final)
+[![Scoring: CVSS v3.1](https://img.shields.io/badge/Scoring-CVSS%20v3.1-orange.svg?style=for-the-badge)](https://www.first.org/cvss/)
+[![Auditing: Nmap & OpenVAS](https://img.shields.io/badge/Audit-Nmap%20%7C%20OpenVAS-brightgreen.svg?style=for-the-badge)]()
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
+
+**🌐 Public GitHub Repository:** **[https://github.com/evilswordboy-bot/zyro-cybersecurity-internship](https://github.com/evilswordboy-bot/zyro-cybersecurity-internship)**
+
+---
+
+## 📑 Repository Structure
+
+This repository is structured into modular weekly engineering milestones:
+
+```
+zyro-cybersecurity-internship/
+│
+├── week-01/                     # Week 1: Network Reconnaissance & Port Enumeration Baseline
+│   └── README.md                # Nmap discovery, host-only architecture & service mapping
+│
+├── week-02/                     # Week 2: Vulnerability Assessment & Flaw Identification
+│   └── README.md                # Vulnerability scanning, service banner analysis & CVE mapping
+│
+├── week-03/                     # Week 3: Traffic Analysis & Intrusion Detection Baseline
+│   └── README.md                # Wireshark inspection, packet analysis & IDS signature checks
+│
+├── week-04/                     # Week 4: Controlled Lab Assessment, Risk Scoring & Defensive Hardening (Active Milestone)
+│   ├── README.md                # Full technical report, CVSS v3.1 risk matrix & playbooks
+│   ├── docs/
+│   │   └── Technical_Audit_Report.md # Formal penetration testing & vulnerability assessment report
+│   ├── configs/
+│   │   ├── hardened_smb.conf    # Parameterized secure Samba reference configuration
+│   │   └── firewall_rules.sh    # Defensive iptables packet filtering & perimeter rules
+│   └── evidence/
+│       ├── nmap_initial_scan.txt# Port & banner discovery evidence
+│       └── post_hardening_audit.txt # Verification scan validating closed attack surface
+│
+├── .gitignore                   # Standard security lab & temporary log exclusions
+└── README.md                    # Root overview (this document)
+```
+
+---
+
+## 🌟 Week 04: Controlled Lab Assessment & Defensive Hardening (Active Milestone)
+
+Week 4 transitions from automated vulnerability scanning into **controlled technical risk validation, CVSS v3.1 mathematical scoring, forensic impact analysis, and defensible system hardening**:
+
+### Key Highlights:
+- **CVSS v3.1 Risk Scoring Matrix**: Calculated base metrics across Confidentiality, Integrity, and Availability.
+- **Root Cause & Mechanism Analysis**: Technical breakdown of legacy service vulnerabilities (CVE-2011-2523, CVE-2007-2447, CVE-2010-2075).
+- **Defensive Hardening Playbooks**: Service decommissioning, configuration hardening (Samba, FTP), and strict host-based firewall policies.
+- **Post-Remediation Verification**: Re-scan audit proving closed attack vectors and verified service isolation.
+
+---
+
+## 🚀 Lab Architecture & Network Topology
+
+All activities were executed within an isolated, host-only virtualization subnet to guarantee zero exposure to external or production networks:
+
+```
+       ┌────────────────────────────────────────────────────────┐
+       │             Host-Only Private Virtual Network          │
+       │                   Subnet: 192.168.56.0/24              │
+       └───────────────────────────┬────────────────────────────┘
+                                   │
+         ┌─────────────────────────┴─────────────────────────┐
+         │                                                   │
+         ▼                                                   ▼
+┌─────────────────────────────────┐         ┌─────────────────────────────────┐
+│        Security Station         │         │         Target VM Node          │
+│       OS: Kali Linux 2024       │ ◄=====> │       OS: Metasploitable 2      │
+│     IP: 192.168.56.102 /24      │         │     IP: 192.168.56.101 /24      │
+│                                 │         │                                 │
+│ • Vulnerability Scanners        │         │ • vsftpd v2.3.4 (Port 21)       │
+│ • Assessment Framework          │         │ • Samba 3.0.20 (Ports 139/445)  │
+│ • Verification Tooling          │         │ • UnrealIRCd 3.2.8.1 (Port 6667)│
+└─────────────────────────────────┘         └─────────────────────────────────┘
+```
+
+---
+
+## 📊 Summary Assessment Matrix
+
+| ID | Service / Port | Identified Flaw | CVE / Ref | CVSS v3.1 Vector | Base Score | Status |
+|:---|:---|:---|:---|:---|:---:|:---:|
+| **SEC-01** | `vsftpd` (21/TCP) | Backdoor Command Execution | [CVE-2011-2523](https://nvd.nist.gov/vuln/detail/CVE-2011-2523) | `AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H` | **9.8** | **Remediated** |
+| **SEC-02** | `Samba` (139, 445/TCP) | Command Injection via MS-RPC | [CVE-2007-2447](https://nvd.nist.gov/vuln/detail/CVE-2007-2447) | `AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H` | **9.8** | **Remediated** |
+| **SEC-03** | `UnrealIRCd` (6667/TCP) | Trojaned Backdoor Execution | [CVE-2010-2075](https://nvd.nist.gov/vuln/detail/CVE-2010-2075) | `AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H` | **9.8** | **Remediated** |
+
+---
+
+## 🛡️ Defensive Hardening Scripts
+
+- **Firewall Rules**: `week-04/configs/firewall_rules.sh`
+- **Hardened Samba Configuration**: `week-04/configs/hardened_smb.conf`
+- **Technical Audit Report**: `week-04/docs/Technical_Audit_Report.md`
+
+---
+
+## 📜 Compliance & Ethics Statement
+
+This project was conducted exclusively inside an authorized, private, non-routable lab environment in compliance with academic and professional ethical standards. No external, production, or unapproved targets were accessed.
