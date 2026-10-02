@@ -30,16 +30,17 @@ zyro-cybersecurity-internship/
 ├── week-03/                     # Week 3: Traffic Analysis & Intrusion Detection Baseline
 │   └── README.md                # Wireshark inspection, packet analysis & IDS signature checks
 │
-├── week-04/                     # Week 4: Controlled Lab Assessment, Risk Scoring & Defensive Hardening (Active Milestone)
-│   ├── README.md                # Full technical report, CVSS v3.1 risk matrix & playbooks
-│   ├── docs/
-│   │   └── Technical_Audit_Report.md # Formal penetration testing & vulnerability assessment report
-│   ├── configs/
-│   │   ├── hardened_smb.conf    # Parameterized secure Samba reference configuration
-│   │   └── firewall_rules.sh    # Defensive iptables packet filtering & perimeter rules
-│   └── evidence/
-│       ├── nmap_initial_scan.txt# Port & banner discovery evidence
-│       └── post_hardening_audit.txt # Verification scan validating closed attack surface
+├── week-04/                     # Week 4: Controlled Lab Assessment & Defensive Hardening
+│   ├── README.md                # Technical report, CVSS v3.1 risk matrix & playbooks
+│   ├── docs/                    # Technical audit report
+│   ├── configs/                 # Hardened Samba & firewall configs
+│   └── evidence/                # Nmap baseline & verification scans
+│
+├── week-05/                     # Week 5: Local Privilege Escalation & Host Hardening (Active Milestone)
+│   ├── README.md                # Full technical report, attack chain, and playbooks
+│   ├── report/                  # 10-page formal penetration testing report
+│   ├── documentation/           # Methodology (NIST/MITRE) & Mitigation guides
+│   └── screenshots/             # Structured evidence gallery
 │
 ├── .gitignore                   # Standard security lab & temporary log exclusions
 └── README.md                    # Root overview (this document)
@@ -106,3 +107,16 @@ All activities were executed within an isolated, host-only virtualization subnet
 ## 📜 Compliance & Ethics Statement
 
 This project was conducted exclusively inside an authorized, private, non-routable lab environment in compliance with academic and professional ethical standards. No external, production, or unapproved targets were accessed.
+
+---
+
+## 🌟 Week 05: Local Privilege Escalation & Host Hardening (Active Milestone)
+
+Week 5 moves into post-compromise system analysis, investigating how initial unprivileged access can lead to complete administrative compromise through local configuration flaws:
+
+### Key Highlights:
+- **System Enumeration**: Automated LinPEAS assessment and granular manual audits (SUID, sudoers, cron permissions).
+- **Escalation Path Analysis**: Technical root-cause evaluation (CWE-250 / CWE-732) and verification.
+- **Root Confirmation**: Mathematical proof of privilege transition to `uid=0(root)`.
+- **Defense-in-Depth Playbook**: SUID permission auditing, sudoers hardening, cron script integrity, and `auditd` logging rules.
+- **Formal 10-Section Capstone Report**: Structured penetration testing documentation located in `week-05/report/`.
