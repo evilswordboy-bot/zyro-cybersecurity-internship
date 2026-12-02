@@ -36,11 +36,17 @@ zyro-cybersecurity-internship/
 │   ├── configs/                 # Hardened Samba & firewall configs
 │   └── evidence/                # Nmap baseline & verification scans
 │
-├── week-05/                     # Week 5: Local Privilege Escalation & Host Hardening (Active Milestone)
+├── week-05/                     # Week 5: Local Privilege Escalation & Host Hardening
 │   ├── README.md                # Full technical report, attack chain, and playbooks
 │   ├── report/                  # 10-page formal penetration testing report
 │   ├── documentation/           # Methodology (NIST/MITRE) & Mitigation guides
 │   └── screenshots/             # Structured evidence gallery
+│
+├── week-06/                     # Week 6: OWASP Juice Shop Web & API Security Assessment (Active Milestone)
+│   ├── README.md                # Assessment overview, scope & verification checklist
+│   ├── report/                  # Formal Markdown & PDF assessment reports
+│   ├── documentation/           # OWASP WSTG methodology & developer mitigation playbook
+│   └── screenshots/             # Evidence gallery manifest & capture slots
 │
 ├── .gitignore                   # Standard security lab & temporary log exclusions
 └── README.md                    # Root overview (this document)
@@ -120,3 +126,15 @@ Week 5 moves into post-compromise system analysis, investigating how initial unp
 - **Root Confirmation**: Mathematical proof of privilege transition to `uid=0(root)`.
 - **Defense-in-Depth Playbook**: SUID permission auditing, sudoers hardening, cron script integrity, and `auditd` logging rules.
 - **Formal 10-Section Capstone Report**: Structured penetration testing documentation located in `week-05/report/`.
+
+---
+
+## 🌟 Week 06: OWASP Juice Shop Web & API Security Assessment (Active Milestone)
+
+Week 6 shifts back to modern web application and REST API security using the **OWASP Juice Shop** target provisioned in Week 1, aligned with the **OWASP Web Security Testing Guide (WSTG v4.2)**:
+
+### Key Highlights:
+- **Broken Access Control (A01:2021 / CWE-284, CWE-862)**: Server-side authorization gap analysis and RBAC enforcement remediation.
+- **Insecure Direct Object References / IDOR (API1:2023 / CWE-639)**: Horizontal object-level isolation analysis, ownership-scoped database query patterns, and UUIDv4 defense-in-depth.
+- **Client-Side Trust & JWT Weaknesses (A07:2021 / CWE-602, CWE-347)**: Token verification hardening, algorithm allowlisting, `HttpOnly` cookie storage, and backend validation enforcement.
+- **Structured Assessment & PDF Report**: Markdown + compiled PDF report (`week-06/report/`), methodology, and developer mitigation playbook (`week-06/documentation/`).
